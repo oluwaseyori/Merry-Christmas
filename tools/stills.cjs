@@ -1,4 +1,3 @@
-// Render lightweight fallback views from the same mesh for browsers with no WebGL.
 const fs = require('fs'),path = require('path'), zlib = require('zlib');
 const {spawnSync} = require('child_process');
 const assets=path.join(__dirname,'../dist/assets');
