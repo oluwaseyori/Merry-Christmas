@@ -98,7 +98,6 @@ function drawFallback(){
  const height=2.76*scale,width=height*726/908;
  const top=h/2-height/2+(center+.10)*Math.cos(.24)*scale,left=(w-width)/2;
  if(t>=.995){ctx.drawImage(photo,left,top,width,height);return;}
- // A feathered, bottom-to-top mask follows the same wrapping path as the 3D particles.
  const mw=Math.max(1,Math.round(Math.min(726,width*view.dpr))),mh=Math.max(1,Math.round(mw*908/726));
  if(composite.width!==mw||composite.height!==mh){composite.width=mw;composite.height=mh;}
  stamp.clearRect(0,0,mw,mh);stamp.globalCompositeOperation='source-over';stamp.drawImage(photo,0,0,mw,mh);
@@ -131,7 +130,6 @@ function frame(now){
  raf=0;
  if(!ready)return;
  stage.classList.add("rendering");
- // Holding on a background tab preserves the playhead instead of skipping the reveal.
  const dt=last?Math.min(.1,Math.max(0,(now-last)/1000)):0;
  if(last && !needsFrame && now-last<1000/32){schedule();return;}
  last=now;needsFrame=false;
@@ -139,8 +137,6 @@ function frame(now){
  const t=clamp(elapsed/DURATION);view.progress=smooth((t-.72)/.28);
  if(t===1&&!completed){completed=true;status.textContent='Bouquet in full bloom.';}
  const ease=reduce.matches?1:1-Math.exp(-Math.max(dt,.014)*8);
- // After the reveal the camera visits the petals, then settles back.
- // Touching either view control or dragging gives the visitor control immediately.
  const flourish=reduce.matches?0:.78*smooth((elapsed-12)/2.5);
  const zoomGoal=flourish;
  turn+=(targetTurn-turn)*ease;tilt+=(targetTilt-tilt)*ease;zoom+=(zoomGoal-zoom)*ease;
