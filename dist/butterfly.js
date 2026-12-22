@@ -1,5 +1,3 @@
-// Draw an original morpho wing once. The two wings beat independently as the
-// butterfly banks around the flowers; its disappearing wake traces the orbit.
 const TAU=2*Math.PI, sin=Math.sin, cos=Math.cos;
 const clamp=(v,lo=0,hi=1)=>Math.min(hi,Math.max(lo,v));
 const smooth=t=>{t=clamp(t);return t*t*(3-2*t);};
@@ -52,7 +50,6 @@ function random(i){const m=sin(78.17*i+34.4)*37491.862;return m-Math.floor(m);}
 export function drawFlight(ctx,view,elapsed,still){
  const t=view.progress,source=flyPath(t,elapsed),loc=project(source,view),scale=view.scale;
  const [x,y,depth]=loc;
- // Sparse airborne flecks hover in the same plane as the paper dust.
  for(let j=0;j<47;j++){
    const px=view.width*(.04+.92*random(j+6)),py=view.height*random(j+201);
    const light=.065+.11*(.5+.5*sin(elapsed*.48+2.8*j));
